@@ -10,7 +10,6 @@ import {
   Compass,
   Tags,
   BookOpen,
-  Bookmark,
   ArrowLeft,
   Clock,
   User,
@@ -20,9 +19,56 @@ import {
   Home,
   CheckCircle2,
   Sparkles,
+  ListChecks,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ShareButtons } from '@/components/blog/ShareButtons';
+
+function renderRichInline(text: string): React.ReactNode {
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+  const parts = text.split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isExternal = href.startsWith('http');
+      if (isExternal) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-semibold underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
+      return (
+        <Link
+          key={idx}
+          href={href}
+          className="text-primary font-semibold underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors"
+        >
+          {label}
+        </Link>
+      );
+    }
+
+    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+    if (boldMatch) {
+      return (
+        <strong key={idx} className="font-bold text-slate-900">
+          {boldMatch[1]}
+        </strong>
+      );
+    }
+
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,7 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${post.metaTitle || post.title} | Rushd Ul Hidayah`,
+    title: post.metaTitle || `${post.title} | Rushd Ul Hidayah`,
     description: post.metaDescription,
     openGraph: {
       title: post.metaTitle || post.title,
@@ -215,7 +261,8 @@ export default async function BlogPostDetailPage({ params }: Props) {
                     return (
                       <h2
                         key={idx}
-                        className="text-2xl sm:text-3xl font-black text-primary mt-10 mb-4 border-l-4 border-accent pl-4 leading-tight"
+                        id={block.id}
+                        className="text-2xl sm:text-3xl font-black text-primary mt-10 mb-4 border-l-4 border-accent pl-4 leading-tight scroll-mt-24"
                       >
                         {block.text}
                       </h2>
@@ -229,16 +276,125 @@ export default async function BlogPostDetailPage({ params }: Props) {
                         {block.text}
                       </h3>
                     );
+                  } else if (block.type === 'image' && block.src) {
+                    return (
+                      <figure key={idx} className="my-8 space-y-3">
+                        <div className="relative rounded-2xl overflow-hidden aspect-video bg-slate-100 shadow-md border border-slate-200">
+                          <Image
+                            src={block.src}
+                            alt={block.alt || block.text}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 760px"
+                          />
+                        </div>
+                        {block.caption && (
+                          <figcaption className="text-xs sm:text-sm text-slate-500 text-center italic">
+                            {block.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  } else if (block.type === 'table' && block.headers && block.rows) {
+                    return (
+                      <div key={idx} className="my-8 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                        <table className="w-full text-left border-collapse text-sm sm:text-base">
+                          <thead>
+                            <tr className="bg-primary text-white">
+                              {block.headers.map((header, hIdx) => (
+                                <th key={hIdx} className="py-3.5 px-4 font-bold whitespace-nowrap">
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200">
+                            {block.rows.map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
+                                className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
+                              >
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`py-3.5 px-4 align-top leading-relaxed ${
+                                      cIdx === 0 ? 'font-bold text-slate-900' : 'text-slate-600'
+                                    }`}
+                                  >
+                                    {renderRichInline(cell)}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  } else if (block.type === 'callout') {
+                    return (
+                      <div
+                        key={idx}
+                        className="my-8 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/60 border border-primary/20 rounded-2xl p-6 sm:p-7 shadow-sm space-y-4"
+                      >
+                        <div className="flex items-center gap-2.5 text-primary font-black text-lg">
+                          <ListChecks className="w-5 h-5 text-accent flex-shrink-0" />
+                          <span>{block.text}</span>
+                        </div>
+                        {block.items && (
+                          <ul className="space-y-2.5 text-sm sm:text-base text-slate-700">
+                            {block.items.map((item, iIdx) => (
+                              <li key={iIdx} className="flex items-start gap-2.5 leading-relaxed">
+                                <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
+                                <span>{renderRichInline(item)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  } else if (block.type === 'ul') {
+                    return (
+                      <nav
+                        key={idx}
+                        aria-label={block.text}
+                        className="my-8 bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3"
+                      >
+                        <h3 className="text-base sm:text-lg font-extrabold text-primary uppercase tracking-wider">
+                          {block.text}
+                        </h3>
+                        {block.links ? (
+                          <ol className="space-y-2 text-sm sm:text-base">
+                            {block.links.map((link, lIdx) => (
+                              <li key={lIdx}>
+                                <a
+                                  href={link.href}
+                                  className="text-slate-700 hover:text-primary font-medium transition-colors flex items-center gap-2 group"
+                                >
+                                  <ChevronRight className="w-4 h-4 text-accent group-hover:translate-x-1 transition-transform flex-shrink-0" />
+                                  <span>{link.label}</span>
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
+                        ) : block.items ? (
+                          <ul className="list-disc pl-5 space-y-2 text-slate-600">
+                            {block.items.map((item, iIdx) => (
+                              <li key={iIdx}>{renderRichInline(item)}</li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </nav>
+                    );
                   } else {
                     return (
-                      <p key={idx} className="text-justify leading-relaxed text-slate-600">
-                        {block.text}
+                      <p key={idx} className="leading-relaxed text-slate-600">
+                        {renderRichInline(block.text)}
                       </p>
                     );
                   }
                 })
               ) : (
-                <p className="text-justify leading-relaxed">{post.metaDescription}</p>
+                <p className="leading-relaxed">{post.metaDescription}</p>
               )}
 
               {/* Related Course In-Article Banner */}

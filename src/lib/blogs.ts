@@ -1,6 +1,14 @@
 export interface ContentBlock {
-  type: 'h2' | 'h3' | 'p';
+  type: 'h2' | 'h3' | 'p' | 'image' | 'table' | 'ul' | 'callout';
   text: string;
+  id?: string;
+  src?: string;
+  alt?: string;
+  caption?: string;
+  headers?: string[];
+  rows?: string[][];
+  items?: string[];
+  links?: { label: string; href: string }[];
 }
 
 export interface SEOKeywords {
@@ -26,8 +34,449 @@ export interface BlogPost {
   createdAt?: string;
 }
 
-// 10 authentic, SEO-rich blog posts tailored to Rushd Ul Hidayah Quran Academy
+// 11 authentic, SEO-rich blog posts tailored to Rushd Ul Hidayah Quran Academy
 let blogPostsStore: BlogPost[] = [
+  {
+    id: '11',
+    title: 'Best Online Quran Academy in the UK (2026 Complete Parent & Adult Guide)',
+    slug: 'best-online-quran-academy-in-the-uk-2026-guide',
+    category: 'Online Learning',
+    image: '/blog/uk-online-quran-hero.jpg',
+    metaTitle: 'Best Online Quran Academy in 2026: Complete UK & USA Parent Guide',
+    metaDescription: 'Searching for the best online Quran academy? Enjoy 1-on-1 live sessions, fluent English & Urdu tutors, and flexible UK/USA timings. Try 3 days free now.',
+    date: 'Dec 07, 2026',
+    readTime: '12 min read',
+    author: 'Rushd Ul Hidayah Editorial Board',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Finding the best online Quran academy in 2026 changes how your family connects with the Book of Allah. Busy parents across London, Birmingham, and Manchester often struggle with evening traffic and crowded local classrooms. Even families researching the best Quran academy online in 2026 from the USA, Canada, or Australia face the exact same hurdle. You want authentic scholarship without sacrificing your daily routine. Platforms like [Rushd Ul Hidayah Quran Academy](/) bridge this gap by bringing certified teachers straight to your living room.',
+      },
+      {
+        type: 'p',
+        text: 'The best online Quran academy in the UK feels overwhelming when every website promises miracles. Whether you live in London, Birmingham, or Manchester—or you are comparing global standards for your family in the USA—choosing the right teacher shapes your child\'s faith forever. At Rushd Ul Hidayah, we built a transparent learning path that removes the guesswork. You get certified scholars, flexible hours, and real progress from day one.',
+      },
+      {
+        type: 'callout',
+        text: 'Quick Summary & Key Takeaways',
+        items: [
+          '**Top Choice for 2026:** Look for 1-on-1 live sessions, Ijazah-certified tutors (with unbroken Sanad / chain of transmission), and a no-commitment free trial Quran lesson.',
+          '**Cost Benchmark:** Quality online Quran classes in the UK cost £30 to £50 per month (roughly $42 to $60 USD) depending on weekly frequency.',
+          '**Safety & Convenience:** Children learn safely at home under parental visibility and session supervision, avoiding rainy evening commutes and crowded weekend madrasah classrooms.',
+          '**Rushd Ul Hidayah Advantage:** Enjoy a full 3-day free trial, fluent English-speaking Quran tutors, and zero registration fees.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'This complete parent and adult guide breaks down how to choose the best online Quran academy in the UK with total confidence. You will learn why 1-on-1 live sessions beat crowded local classrooms for Quranic phonetics and Mushaf recitation. You will also explore realistic monthly costs, red flags to avoid, and how Rushd Ul Hidayah delivers 3 days of free trial classes.',
+      },
+      {
+        type: 'ul',
+        text: 'Table of Contents',
+        links: [
+          { label: '1. Why Families in the UK Are Shifting to Online Quran Learning', href: '#sec-1-uk-shift' },
+          { label: '2. Online Quran Academy vs. Local UK Madrasah: Which Is Better?', href: '#sec-2-comparison' },
+          { label: '3. 8 Essential Criteria for Choosing the Best Online Quran Academy in the UK', href: '#sec-3-criteria' },
+          { label: '4. Red Flags to Watch Out For Before Enrolling', href: '#sec-4-red-flags' },
+          { label: '5. Core Quran Courses Offered by Top UK Academies', href: '#sec-5-courses' },
+          { label: '6. How Much Do Online Quran Classes Cost in the UK in 2026?', href: '#sec-6-pricing' },
+          { label: '7. Sample Weekly Study Plan & UK Holiday Adjustments', href: '#sec-7-weekly-plan' },
+          { label: '8. Top-Rated Online Quran Academies in the UK (2026 Comparison)', href: '#sec-8-top-academies' },
+          { label: '9. How to Prepare Your Child for Their First Online Trial Class', href: '#sec-9-prepare' },
+          { label: '10. Frequently Asked Questions (FAQs)', href: '#sec-10-faqs' },
+        ],
+      },
+      {
+        type: 'h2',
+        id: 'sec-1-uk-shift',
+        text: '1. Why Families in the UK Are Shifting to Online Quran Learning',
+      },
+      {
+        type: 'p',
+        text: 'Modern family life moves at breakneck speed. Between school runs, homework, and unpredictable drizzle, driving across town for evening lessons drains everyone\'s energy. That is why thousands of households now learn Quran online from the warmth of their living room. The Prophet Muhammad ﷺ reminded us in Sahih al-Bukhari (5027): "The best of you are those who learn the Quran and teach it." Digital classrooms help busy parents honor this timeless command without evening burnout.',
+      },
+      {
+        type: 'h3',
+        text: 'Balancing UK School Timings with Islamic Education',
+      },
+      {
+        type: 'p',
+        text: 'British primary and secondary schools finish between 3:15 PM and 4:00 PM, leaving a narrow window before dinner. Online Quran classes for kids eliminate forty-five minutes of rush-hour traffic so your child rests first and studies fresh. Even when comparing global hubs—such as families booking online Quran classes for kids in Sydney during AEST/AEDT after-school hours—remote study wins on pure convenience. Your household preserves its evening peace while building a rock-solid daily habit.',
+      },
+      {
+        type: 'h3',
+        text: 'One-on-One Attention vs. Crowded Local Evening Madrasahs',
+      },
+      {
+        type: 'p',
+        text: 'Walk into a traditional evening hall and you often see one teacher juggling twenty-five restless children. Your child receives barely four minutes of personal recitation while spending forty minutes waiting in line. By contrast, 1-on-1 live sessions put the spotlight entirely on your child\'s voice. Every misplaced vowel gets corrected immediately before bad habits harden into stone.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-2-comparison',
+        text: '2. Online Quran Academy vs. Local UK Madrasah: Which Is Better?',
+      },
+      {
+        type: 'image',
+        text: 'Online Quran Academy vs. Local UK Madrasah comparison',
+        src: '/blog/online-vs-madrasah.jpg',
+        alt: 'Online Quran Academy vs. Local UK Madrasah: focused 1-on-1 online session at home in the UK',
+        caption: 'Focused 1-on-1 live Quran instruction from home eliminates evening commutes and crowded classrooms.',
+      },
+      {
+        type: 'p',
+        text: 'Many parents wonder if a laptop screen can truly match a brick-and-mortar mosque classroom. When you compare online Quran academy vs. in-person classes objectively, the difference comes down to undivided focus versus social gathering. Local masjids build wonderful community spirit on weekends, yet mosque group classes vs. private online tutoring reveal stark gaps in daily reading speed.',
+      },
+      {
+        type: 'table',
+        text: 'Online Quran Academy vs. Local UK Madrasah Comparison Table',
+        headers: [
+          'Evaluation Factor',
+          'Local UK Evening / Weekend Madrasah',
+          '1-on-1 Online Quran Academy',
+        ],
+        rows: [
+          ['Teacher-to-Student Ratio', '1 teacher for 20–30 children', '100% Personalised 1-on-1 Quran sessions'],
+          ['Daily Recitation Time', '3 to 5 minutes per child', 'Full 30 to 60 minutes of active reading'],
+          ['Travel & Weather Impact', '30–60 minutes daily commute in rain/traffic', 'Zero travel; learn safely at home'],
+          ['Schedule Flexibility', 'Fixed afternoon or weekend blocks', 'Flexible scheduling for the UK, USA, and Europe'],
+          ['Female Teacher Access', 'Often limited in smaller towns', 'Dedicated Female Quran teacher on demand'],
+          ['Progress Visibility', 'Brief verbal check-ins once a term', 'Post-session progress reports and tracking'],
+        ],
+      },
+      {
+        type: 'h2',
+        id: 'sec-3-criteria',
+        text: '3. 8 Essential Criteria for Choosing the Best Online Quran Academy in the UK',
+      },
+      {
+        type: 'p',
+        text: 'Knowing how to choose the best Quran academy protects both your wallet and your child\'s pronunciation. Every legitimate platform in 2026 should pass eight strict benchmarks before you hand over a single pound.',
+      },
+      {
+        type: 'h3',
+        text: 'Certified Tutors with Authentic Quran Certificate & Fluent English',
+      },
+      {
+        type: 'p',
+        text: 'A great reciter is not automatically a great teacher. Look for Ijazah-certified tutors (with unbroken Sanad / chain of transmission) alongside scholars holding Pakistan top certification such as Dars-e-Nizami credentials. Combining Native Pakistani tutors (and Native Egyptian tutors) gives your family deep mastery of Quranic sciences and Multiple Qira’at. Just as importantly, fluent English-speaking Quran tutors explain complex rules clearly so kids never feel lost in translation.',
+      },
+      {
+        type: 'h3',
+        text: 'Dedicated Female Quran Teachers for Sisters and Daughters',
+      },
+      {
+        type: 'p',
+        text: 'Comfort unlocks confidence during recitation. Teenage girls, mothers, and adult sisters frequently prefer learning with a qualified Female Quran teacher. Whether a family lives in Birmingham or searches for a Female Quran teacher in Sydney for sisters and daughters, having an empathetic female scholar builds instant trust. At [Rushd Ul Hidayah Tutors](/tutors), experienced female teachers like Hafiza Fatima Ahmed, Aisha Khan, and Zainab Ali guide sisters gently at every step.',
+      },
+      {
+        type: 'h3',
+        text: 'Child Safeguarding & Online Safety Standards',
+      },
+      {
+        type: 'p',
+        text: 'Parents rightfully ask, is online Quran learning safe for children? When your child studies at the kitchen table, you maintain complete parental visibility and session supervision at all times. Reputable academies vet every instructor thoroughly, conduct monitored Zoom or Skype sessions, and prohibit unapproved private messaging outside class hours.',
+      },
+      {
+        type: 'h3',
+        text: 'Structured Syllabus & Monthly Progress Reports',
+      },
+      {
+        type: 'p',
+        text: 'Randomly reading pages without milestones stalls growth fast. Top academies track every lesson inside a modern Student dashboard (LMS) paired with post-session progress reports and tracking. You see exact weekly achievements across verified Quran course milestones, from early Arabic letter recognition to fluent Surah completion.',
+      },
+      {
+        type: 'h3',
+        text: 'Flexible UK Timezone Scheduling (GMT/BST Adjustments & Weekend Options)',
+      },
+      {
+        type: 'p',
+        text: 'Twice a year, British clocks shift between Greenwich Mean Time and British Summer Time. Overseas platforms that ignore clock changes cause frustrating missed lessons. Choose a trusted Islamic education partner offering 24/7 dedicated student support and easy session rescheduling tools so your slot never slips.',
+      },
+      {
+        type: 'h3',
+        text: 'Interactive Learning Tools for Young Kids',
+      },
+      {
+        type: 'p',
+        text: 'Seven-year-olds lose focus quickly when staring at plain black-and-white PDFs. Leading academies weave interactive educational games for kids, digital whiteboards, and color-coded Tajweed screens into every thirty-minute block. Playful visual cues turn tricky phonetics into an exciting puzzle kids actually look forward to solving.',
+      },
+      {
+        type: 'h3',
+        text: 'Transparent Pricing with Zero Hidden Fees',
+      },
+      {
+        type: 'p',
+        text: 'Beware of websites that hide fees behind vague sales calls. The best academies publish transparent pricing plans upfront with zero registration charges or surprise software fees. You know your exact monthly commitment before booking a single lesson.',
+      },
+      {
+        type: 'h3',
+        text: 'No-Obligation Free Trial Class',
+      },
+      {
+        type: 'p',
+        text: 'Confidence speaks loudest through action. Never pay upfront without testing a free trial class first. While most platforms offer a single twenty-minute demo, Rushd Ul Hidayah gives your family a full three-day no-commitment free trial Quran lesson so you can evaluate teaching chemistry properly.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-4-red-flags',
+        text: '4. Red Flags to Watch Out For Before Enrolling',
+      },
+      {
+        type: 'p',
+        text: 'Not every flashy advertisement leads to authentic scholarship. Walk away immediately if a platform demands credit card details before your free trial Quran evaluation lesson or refuses to share tutor qualifications. Many discount sites advertise private tuition while secretly stuffing six kids into one call.',
+      },
+      {
+        type: 'p',
+        text: 'Watch out for teachers who rush beginners past foundational Makharij (articulation points) just to impress parents with fast page counts. Mixing up heavy and light Arabic letters—such as pronouncing ص like س in Surah Al-Ikhlas—alters the actual meaning of Allah\'s words. Fixing ingrained pronunciation errors later takes twice as long as learning cleanly from day one.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-5-courses',
+        text: '5. Core Quran Courses Offered by Top UK Academies',
+      },
+      {
+        type: 'p',
+        text: 'A well-rounded academy grows alongside your family for years. Instead of hopping between websites as your skills advance, look for a complete curriculum under one roof.',
+      },
+      {
+        type: 'h3',
+        text: 'Noorani Qaida & Foundational Reading for Beginners (Ages 4+)',
+      },
+      {
+        type: 'image',
+        text: 'Noorani Qaida & Foundational Reading for Beginners',
+        src: '/blog/noorani-qaida-study.jpg',
+        alt: 'Noorani Qaida & Foundational Reading for Beginners Ages 4+ open on desk beside study tablet',
+        caption: 'Building strong Arabic phonetic recognition early with structured Noorani Qaida lessons.',
+      },
+      {
+        type: 'p',
+        text: 'Every strong building needs deep concrete foundations. Quran classes for beginners start with Noorani Qaida fundamentals, teaching kids how isolated letters join into words and carry short or long vowels. Mastering Quranic phonetics and Mushaf recitation early prevents hesitation when your child opens the full Mushaf.',
+      },
+      {
+        type: 'h3',
+        text: 'Quran Recitation with Practical Tajweed Rules',
+      },
+      {
+        type: 'p',
+        text: 'Allah commands in Surah Al-Muzzammil (73:4): "And recite the Quran with measured recitation (Tarteel)." Through online Tajweed classes, students overcome Arabic pronunciation challenges for English speakers step by step. Tutors demonstrate practical Tajweed rules (Ghunnah, Madd, Noon Sakinah, Qalqalah, Waqf) and rules of recitation (Tarteel & pronunciation) live until smooth recitation becomes second nature.',
+      },
+      {
+        type: 'h3',
+        text: 'Online Hifz-ul-Quran (Memorization) & Revision Plans',
+      },
+      {
+        type: 'p',
+        text: 'Memorizing the Book of Allah requires discipline rather than guesswork. A serious online Hifz program / Quran memorization track follows the classical three-tier Hifz memorization cycle (Sabaq, Sabqi, and Manzil). Your teacher pairs new daily verses with recent page reviews and older Juz rotation so memorized chapters never fade.',
+      },
+      {
+        type: 'h3',
+        text: 'Quran Classes for Adults, Reverts, and Busy Professionals',
+      },
+      {
+        type: 'p',
+        text: 'It is never too late to connect with revelation. Online Quran classes for adults and Quran classes for adult reverts offer a judgment-free, dignified space after work or on quiet Sunday mornings. Adults can also explore Modern Standard Arabic (MSA) and Quranic Arabic to understand the Quran without translation during daily Salah.',
+      },
+      {
+        type: 'h3',
+        text: 'Essential Islamic Studies (Duas, Salah, Seerah & Manners)',
+      },
+      {
+        type: 'p',
+        text: 'Recitation shines brightest when paired with noble character. Top programs weave an Islamic Studies foundation (Aqeedah, Fiqh, Seerah) directly into the final five minutes of each lesson. At [Rushd Ul Hidayah Courses](/courses), children learn step-by-step Wudu, Asaan Namaz, forty daily Duas, and forty foundational Hadith alongside their reading.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-6-pricing',
+        text: '6. How Much Do Online Quran Classes Cost in the UK in 2026?',
+      },
+      {
+        type: 'p',
+        text: 'Parents naturally wonder how much do online Quran classes cost when comparing household budgets. Across the UK in 2026, reputable academies charge between £30 and £55 per month, delivering affordable online Quran classes per hour compared to £30-an-hour local home tutors. Globally, rates stay remarkably consistent—for instance, families checking how much do online Quran classes cost in Sydney (AUD $40–$50/month) see nearly identical value.',
+      },
+      {
+        type: 'h3',
+        text: 'Average Monthly Packages (2-Day, 3-Day, and 5-Day Plans)',
+      },
+      {
+        type: 'p',
+        text: 'Most families choose three to five sessions per week for steady momentum. At Rushd Ul Hidayah, 1-on-1 online Quran classes with Tajweed correction cost $42/month (roughly £33) for three days weekly, $51/month (~£40) for four days, and $60/month (~£47) for five days. Dedicated ninety-minute Hifz tracks run from $90 to $110 monthly with zero admission fees.',
+      },
+      {
+        type: 'h3',
+        text: 'Family & Sibling Discounts to Look For',
+      },
+      {
+        type: 'p',
+        text: 'Enrolling two or three children at once should never break your monthly budget. Always ask admissions teams about multi-child fee reductions before finalizing your plan. Quality academies happily bundle sibling schedules back-to-back and reduce per-student rates for larger households.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-7-weekly-plan',
+        text: '7. Sample Weekly Study Plan & UK Holiday Adjustments',
+      },
+      {
+        type: 'p',
+        text: 'Consistency beats marathon cramming every single time. Three to four focused thirty-minute lessons per week build stronger retention than one exhausting two-hour weekend session. During school term time, booking slots between 4:30 PM and 7:30 PM keeps evenings predictable and stress-free.',
+      },
+      {
+        type: 'image',
+        text: 'Sample Weekly Study Plan & UK Holiday Adjustments',
+        src: '/blog/weekly-study-plan.jpg',
+        alt: 'Sample Weekly Study Plan & UK Holiday Adjustments showing organized Quran desk, rehal stand, and timetable',
+        caption: 'A balanced weekly 30-minute study plan fits smoothly around UK school terms and holiday schedules.',
+      },
+      {
+        type: 'table',
+        text: 'Sample Weekly UK Study Schedule',
+        headers: ['Day of the Week', 'Ideal UK Time Slot', '30-Minute Session Breakdown'],
+        rows: [
+          ['Monday', '5:00 PM – 5:30 PM', '10 min revision + 15 min new Qaida/Mushaf lesson + 5 min daily Dua'],
+          ['Wednesday', '5:00 PM – 5:30 PM', '10 min Tajweed drill + 15 min fluent recitation + 5 min Salah posture check'],
+          ['Friday', '5:00 PM – 5:30 PM', 'Weekly Surah memorization test + story from Seerah'],
+          ['Sunday', '10:30 AM – 11:00 AM', 'Optional catch-up slot or parent-teacher progress review'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'During Ramadan, half-term breaks, and summer holidays, flexible academies let you shift afternoon lessons to bright morning hours. A quick message to your coordinator adjusts your timetable around family trips without losing paid classes.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-8-top-academies',
+        text: '8. Top-Rated Online Quran Academies in the UK (2026 Comparison)',
+      },
+      {
+        type: 'p',
+        text: 'Whether you are searching for the best Quran academy in the UK, the best Quran academy online in 2026, or benchmarking against the best online Quran academy in Sydney, comparing real features side by side clarifies your choice instantly.',
+      },
+      {
+        type: 'table',
+        text: '2026 Comparison of Top-Rated Online Quran Academies',
+        headers: [
+          'Academy Name',
+          'Free Trial Offer',
+          'Background Tutor',
+          'Starting Monthly Price',
+          'Standout Advantage',
+        ],
+        rows: [
+          [
+            '1. Rushd Ul Hidayah',
+            '3-Day Free Trial',
+            'Ijazah & Dars-e-Nizami Scholars (English/Urdu/Arabic)',
+            '$42/mo (3 days/wk)',
+            '3-day evaluation, zero registration fee, dedicated UK helpline (+44 7451 298124)',
+          ],
+          [
+            '2. Daan Quranic Academy',
+            '1 Free Session',
+            'Native Egyptian Ijazah Tutors',
+            'From $9/hr (~£7/hr)',
+            'Built-in LMS dashboard with 600+ kids\' games',
+          ],
+          [
+            '3. QuranlyHub',
+            '1 Free Evaluation',
+            'Al-Azhar & Ijazah Certified Tutors',
+            'AUD $40–$50/mo (~£22–£27)',
+            'Strong AEST/AEDT scheduling & 60-second level test',
+          ],
+          [
+            '4. Al Noor Tutoring',
+            '1 Free Trial Class',
+            'Bilingual Male & Female Tutors',
+            '~£35–£50/mo',
+            'Structured UK weekend & after-school tracks',
+          ],
+        ],
+      },
+      {
+        type: 'h2',
+        id: 'sec-9-prepare',
+        text: '9. How to Prepare Your Child for Their First Online Trial Class',
+      },
+      {
+        type: 'p',
+        text: 'A smooth first lesson sets the emotional tone for months to come. Ten minutes before class starts, test your Zoom or Skype audio, plug in a comfortable headset, and open the digital Qaida on a laptop or tablet screen. Choose a quiet corner away from television noise so your child hears subtle Arabic consonants clearly.',
+      },
+      {
+        type: 'p',
+        text: 'Turn class time into a special spiritual ritual at home. Help your child perform fresh Wudu (ablution), wear clean clothes, and begin with Bismillah. Sit beside them during the first trial session to offer a warm smile, then let the teacher build rapport directly.',
+      },
+      {
+        type: 'h2',
+        id: 'sec-10-faqs',
+        text: '10. Frequently Asked Questions (FAQs)',
+      },
+      { type: 'h3', text: 'Q: Can I try a Quran class before paying?' },
+      {
+        type: 'p',
+        text: 'Yes, you can experience our 1-on-1 live sessions completely risk-free before spending a single pound or dollar. At Rushd Ul Hidayah Quran Academy, we offer a full 3-day free trial with zero upfront payment or obligation. This no-commitment free trial Quran lesson lets you meet your certified Quran tutor and test our interactive teaching method firsthand.',
+      },
+      { type: 'h3', text: 'Q: Is it safe for my child to learn Quran online?' },
+      {
+        type: 'p',
+        text: 'Absolutely, because your child studies from the comfort and security of your own home under your direct supervision. Our online Quran classes for kids feature strict parental visibility and session supervision via monitored Zoom or Skype sessions. Every vetted male and female Quran teacher maintains a respectful Islamic environment while keeping you updated through post-session progress reports and tracking.',
+      },
+      { type: 'h3', text: 'Q: How do I know if the Quran tutor is qualified?' },
+      {
+        type: 'p',
+        text: 'Authentic Quranic education demands verifiable scholarship rather than unverified claims. Our certified professional tutors include experienced Huffaz, Qaris, and Dars-e-Nizami graduates trained in Tajweed rules and Quranic sciences. Furthermore, our fluent English-speaking Quran tutors also communicate in Urdu and Arabic, ensuring crystal-clear Makharij (articulation points) guidance for every student.',
+      },
+      { type: 'h3', text: 'Q: Which is better — online or in-person Quran classes?' },
+      {
+        type: 'p',
+        text: 'While local mosques build community spirit, 1-on-1 online Quran classes deliver far greater individual focus and schedule flexibility. Instead of sharing thirty minutes with twenty classmates in a crowded weekend madrasah, your child receives undivided, personalised 1-on-1 Quran sessions. You also eliminate exhausting evening commutes while enjoying flexible scheduling for UK, USA, and Europe time zones.',
+      },
+      { type: 'h3', text: 'Q: What age can my child start learning Quran online?' },
+      {
+        type: 'p',
+        text: 'Most children are ready to begin Quran classes for beginners between ages four and five, starting with playful Noorani Qaida fundamentals and Arabic letter recognition. For structured online Hifz program / Quran memorization tracks, we recommend starting from age seven once basic reading fluency is established. There is no upper age limit, as our online Quran classes for adults welcome beginners at every stage of life.',
+      },
+      { type: 'h3', text: 'Q: Do I get a certificate after completing a Quran course?' },
+      {
+        type: 'p',
+        text: 'Yes, every student receives verified completion certificates upon successfully finishing their course milestones. Whether you complete online Quran reading with Tajweed, Noorani Qaida, or Quran memorization, Rushd Ul Hidayah awards a formal certificate honoring your dedication and achievement.',
+      },
+      { type: 'h3', text: 'Q: How long does it take to learn to read the Quran with Tajweed?' },
+      {
+        type: 'p',
+        text: 'With three to five weekly 1-on-1 sessions, most beginners complete Noorani Qaida in three to four months. Fluent Mushaf recitation with proper Tajweed typically takes eight to twelve months of steady practice.',
+      },
+      {
+        type: 'h2',
+        text: 'Start Your Family\'s Quran Journey Today',
+      },
+      {
+        type: 'p',
+        text: 'Choosing the best online Quran academy is an investment that echoes in both worlds. Experience the difference firsthand with a 3-day free trial at Rushd Ul Hidayah Quran Academy — meet your dedicated male or female scholar, test our 1-on-1 live sessions, and receive a personalized learning roadmap with zero obligation. Ready to experience authentic, patient, 1-on-1 Quran instruction from home? Visit [Rushd Ul Hidayah Quran Academy](/register) or call UK Support at +44 7451 298124 to claim your 3-day free trial today.',
+      },
+    ],
+    keywords: {
+      shortTail: ['Online Quran Academy', 'UK Quran Classes', '1-on-1 Quran Tutors'],
+      longTail: [
+        'best online Quran academy in the UK 2026',
+        'online Quran classes for kids UK and USA',
+        'how much do online Quran classes cost in UK',
+        '3 day free trial Quran lesson',
+      ],
+      lsi: [
+        'Noorani Qaida fundamentals',
+        'Ijazah certified tutors',
+        'female Quran teacher',
+        'Tajweed and Tarteel',
+        'GMT BST scheduling',
+      ],
+      nlpEntities: [
+        'Rushd Ul Hidayah Quran Academy',
+        'Sahih al-Bukhari',
+        'Makharij articulation points',
+        'Hifz-ul-Quran methodology',
+      ],
+    },
+  },
   {
     id: '1',
     title: 'Noorani Qaida for Beginners: The Ultimate Step-by-Step Guide for Kids & Adults',
@@ -153,7 +602,7 @@ let blogPostsStore: BlogPost[] = [
     title: 'Teaching Salah to Children: A Step-by-Step Practical Guide for Muslim Parents',
     slug: 'teaching-salah-to-children-practical-parents-guide',
     category: 'Salah & Duas',
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80',
+    image: '/new-course-6.webp',
     metaTitle: 'Teaching Salah to Children: Practical Guide for Parents | Rushd Ul Hidayah',
     metaDescription: 'How to instill a genuine love for prayer in children aged 5 to 12 through gradual instruction, positive reinforcement, and our Asaan Namaz curriculum.',
     date: 'Nov 06, 2026',
@@ -211,7 +660,7 @@ let blogPostsStore: BlogPost[] = [
     title: '40 Hadith of Imam Nawawi: Core Moral and Ethical Principles for Modern Life',
     slug: '40-hadith-imam-nawawi-moral-principles-modern-life',
     category: 'Islamic Studies',
-    image: 'https://images.unsplash.com/photo-1590076212472-a4e9b81b2a95?auto=format&fit=crop&w=1200&q=80',
+    image: '/new-course-7.webp',
     metaTitle: '40 Hadith of Imam Nawawi: Ethics for Modern Life | Rushd Ul Hidayah',
     metaDescription: 'An analytical exploration of Imam Nawawis famous 40 Hadith collection covering intention (Niyyah), moderation, compassion, and character building.',
     date: 'Nov 07, 2026',

@@ -46,6 +46,19 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://studio-6106608140-351dd.firebaseapp.com" />
         <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T3DGPZT5"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
       </head>
       <body
         className={cn(

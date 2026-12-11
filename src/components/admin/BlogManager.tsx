@@ -425,11 +425,11 @@ export function BlogManager() {
                     Featured Image URL *
                   </label>
                   <Input
-                    type="url"
+                    type="text"
                     required
                     value={image}
                     onChange={(e) => setImage(e.target.value)}
-                    placeholder="https://images.unsplash.com/..."
+                    placeholder="https://images.unsplash.com/... or /new-course-1.webp"
                     className="rounded-xl text-xs"
                   />
                   {/* Preset quick buttons */}
@@ -541,6 +541,22 @@ export function BlogManager() {
                         ) : block.type === 'h3' ? (
                           <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
                             H3 Subheading
+                          </span>
+                        ) : block.type === 'image' ? (
+                          <span className="bg-purple-100 text-purple-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
+                            Image Block
+                          </span>
+                        ) : block.type === 'table' ? (
+                          <span className="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
+                            Table Block
+                          </span>
+                        ) : block.type === 'callout' ? (
+                          <span className="bg-teal-100 text-teal-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
+                            Summary Box
+                          </span>
+                        ) : block.type === 'ul' ? (
+                          <span className="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
+                            List / TOC
                           </span>
                         ) : (
                           <span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase text-center">
